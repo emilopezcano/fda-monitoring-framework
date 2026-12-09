@@ -34,7 +34,7 @@ datos_combinados <- data21 %>%
 # Figure 2. Mean power by hour and week ----
 
 ## Prepare data for plot
-nombre_variable <- names(datos_combinados)[4]
+nombre_variable <- "analizador_general_potencia_activa_kw"
 datos_semana_media <- datos_combinados %>%
   group_by(semana, time) %>%
   summarise(
