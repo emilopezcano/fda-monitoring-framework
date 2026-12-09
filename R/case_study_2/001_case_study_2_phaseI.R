@@ -1,6 +1,7 @@
 # Calibration sample: daily functional observations from Weeks 1--5
 
-nombre_variable <- names(datos_combinados)[4]
+
+nombre_variable <- "analizador_general_potencia_activa_kw"
 
 calibrado <- datos_combinados %>%
   filter(semana %in% 1:5) %>%
