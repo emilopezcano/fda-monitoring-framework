@@ -4,3 +4,5 @@ simulation.log
 fda-monitoring-framework.Rproj
 .DS_Store
 .Rproj.user
+.RData
+.Rhistory
