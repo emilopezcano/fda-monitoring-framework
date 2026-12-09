@@ -386,19 +386,4 @@ ggsave(
   height = 10,
   units = "in",
   dpi = 300
-) #-------------------------------------------------------------------------------
-# Save figure
-#-------------------------------------------------------------------------------
-
-ggsave(
-  filename = file.path(
-    "results/case_study_1/figures",
-    "Q_phaseII_monitoring.pdf"
-  ),
-  plot = p,
-  device = cairo_pdf,
-  width = 7,
-  height = 3.5,
-  units = "in",
-  dpi = 300
 )
