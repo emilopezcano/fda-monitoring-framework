@@ -619,7 +619,7 @@ ggsave(
 set.seed(params$seed$case_study_2$q)
 
 ## Prepare data to compute statistic ----
-nombre_variable <- names(datos_combinados)[4]
+nombre_variable <- "analizador_general_potencia_activa_kw"
 
 fdata_ref <- fdata(
   as.matrix(calibrado[, -1]),
