@@ -18,7 +18,7 @@ knitr::opts_chunk$set(
 
 The goal of this repository is to provide reproducible code for the methods and case studies on the paper "A Nonparametric Phase II Monitoring Framework for Functional Data via Mahalanobis Distances" by Priscila Guayasamín, Miguel Flores, Emilio L. Cano, Javier M. Moguerza, Javier Tarrío‐Saavedra, and Salvador Naya, submitted to the journal *Quality and Reliability Engineering International*.
 
-This readme file follows the structure of the paper, and it is divided into sections that correspond to the sections of the paper. Each section contains a brief description of the methods and case studies, as well as links to the corresponding code and data.
+This README file follows the structure of the paper, and it is divided into sections that correspond to the sections of the paper. Each section contains a brief description of the methods and case studies, as well as links to the corresponding code and data.
 
 ## Environment setup
 
@@ -50,9 +50,9 @@ Optionally, you can manually install the required packages, but complete reprodu
 * {doRNG}
 * {patchwork}
 
-The `sessionInfo()` output at the end of this file contains the versions R and of the loaded packages used in the last update of this repository. Even though everyting is likely to work fine with recent versions of R, older ones may find issues. Thus, it is recommended to use the same as the reported by `sessionInfo()` and recorded in the `renv.lock` file.
+The `sessionInfo()` output at the end of this file contains the versions R and of the loaded packages used in the last update of this repository. Even though everything is likely to work fine with recent versions of R, older ones may find issues. Thus, it is recommended to use the same as the reported by `sessionInfo()` and recorded in the `renv.lock` file.
 
-The script `R/000_setup.R` contains the code to setup the environment and load the required packages. You can run it with the following code:
+The script `R/000_setup.R` contains the code to set up the environment and load the required packages. You can run it with the following code:
 
 ```{r setup_r, eval = FALSE}
 source("R/000_setup.R")
@@ -63,9 +63,9 @@ In addition to loading the packages, the script also creates the `params` object
 
 ## Simulations
 
-The simulations scripts are located at `R/simulations`. There is a folder for each scenario, and within each folder there are scripts for each simulation setting. The results of the simulations are saved in the `results/simulations` folder. The script `R/simulations/000_setup_sim.R` contains the code to setup the simulations, including the parameters and the parallelization setup. The scripts for each simulation setting are named according to the following pattern: `<stat>_<method>_<n1>_<n2>_<scenario>.R`, where `<stat>` is the statistic used, `<method>` is the method used, `<n1>` is the calibration sample size, `<n2>` is the monitoring sample size, and `<scenario>` is the scenario code.
+The simulation scripts are located at `R/simulations`. There is a folder for each scenario, and within each folder there are scripts for each simulation setting. The results of the simulations are saved in the `results/simulations` folder. The script `R/simulations/000_setup_sim.R` contains the code to set up the simulations, including the parameters and the parallelization setup. The scripts for each simulation setting are named according to the following pattern: `<stat>_<method>_<n1>_<n2>_<scenario>.R`, where `<stat>` is the statistic used, `<method>` is the method used, `<n1>` is the calibration sample size, `<n2>` is the monitoring sample size, and `<scenario>` is the scenario code.
 
-Before running the individual simulation scripts, the `R/simulations/000_setup_sim.R` script must be run to setup the simulation common parameters, as well as the paralellization configuration. You can run it with the following code:
+Before running the individual simulation scripts, the `R/simulations/000_setup_sim.R` script must be run to set up the simulation common parameters, as well as the parallelization configuration. You can run it with the following code:
 
 ```{r setup_sim, eval = FALSE}
 source("R/simulations/000_setup_sim.R")
@@ -80,7 +80,7 @@ stopCluster(cl)
 ```
 
 
-**NOTE**: Even though the simulations are paralelized, they may take a long time to run, depending on the number of simulations and the computational resources available. The parameters in the `R/simulations/000_setup_sim.R` can be modified to change the number of simulations, the number of bootstrap samples, and the number of permutations.
+**NOTE**: Even though the simulations are parallelized, they may take a long time to run, depending on the number of simulations and the computational resources available. The parameters in the `R/simulations/000_setup_sim.R` can be modified to change the number of simulations, the number of bootstrap samples, and the number of permutations.
 
 The following expression can be used to run all the simulations in order:
 
@@ -171,6 +171,6 @@ sessionInfo()
 
 Run this code to update the README.md file from README.Rmd, if needed:
 
-```{r update_readme, eval = FALSE}
+```{r update_README, eval = FALSE}
 rmarkdown::render("README.Rmd", output_format = "md_document")
 ```
