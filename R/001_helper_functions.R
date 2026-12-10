@@ -311,3 +311,98 @@ plot_depth <- function(res) {
 
   p1 + p2
 }
+
+#Explicit implementation of the statistic
+
+fda_stats_pkg <- function(x, y = NULL, mu = 0, step_size = 0, tol = 0,
+                          use_correction = FALSE, paired = FALSE,
+                          var_floor = 0, var_rule = c("floor", "exclude")) {
+  var_rule <- match.arg(var_rule)
+  if (!is.numeric(var_floor) || length(var_floor) != 1 || var_floor < 0)
+    stop("var_floor must be a non-negative numeric value.")
+  
+  x  <- as.matrix(x); p <- ncol(x); n1 <- nrow(x)
+  two <- !is.null(y) && NROW(y) > 0
+  if (two) {
+    y <- as.matrix(y); n2 <- nrow(y)
+    if (ncol(y) != p) stop("x and y must have the same number of columns.")
+  } else n2 <- 0L
+  if (!(length(mu) %in% c(1, p))) stop("mu must be a vector of length 1 or p")
+  if (!two && n1 < 2) stop("One-sample case: at least two curves are required (N >= 2)")
+  if (two && (n1 < 1 || n2 < 1 || n1 + n2 < 3)) stop("Two-sample case: the sample sizes must satisfy Na >= 1, Nb >= 1, and Na + Nb >= 3.")
+  
+  # Paired data
+  if (paired && two) {
+    if (n1 != n2) stop("Datos pareados: ambas muestras deben tener el mismo número de curvas.")
+    x   <- x - y
+    y   <- NULL
+    two <- FALSE
+    n2  <- 0L
+  }
+  
+  
+  cov0 <- function(z) if (nrow(z) == 1) matrix(0, ncol(z), ncol(z)) else stats::cov(z)
+  
+  d <- colMeans(x) - rep_len(mu, p)
+  S <- cov0(x)
+  if (two) {
+    d <- d - colMeans(y)
+    S <- ((n1 - 1) * S + (n2 - 1) * cov0(y)) / (n1 + n2 - 2)
+  }
+  d0 <- d                            
+  v0 <- diag(S)                        
+  
+  # Integration weights 
+  if (step_size != 0) {
+    w <- rep(step_size, p); w[c(1, p)] <- step_size / 2
+    sw <- sqrt(w)
+    d  <- d * sw
+    S  <- S * outer(sw, sw)
+  }
+  
+  # Spectral pseudoinverse
+  e    <- eigen(S, symmetric = TRUE)                  
+  rmax <- min(p, n1 + (if (two) n2 else 1L) - 2L)     
+  top  <- e$values[seq_len(rmax)]
+  tr   <- sum(top)
+  k    <- max(sum(top >= tol * tr), min(2L, rmax))    
+  lk   <- e$values[seq_len(k)]
+  Vk   <- e$vectors[, seq_len(k), drop = FALSE]
+  
+
+  fac <- if (!two) n1 else (as.numeric(n1) * n2) %/% (n1 + n2)
+  Tsq <- sum(crossprod(Vk, d)^2 / lk) * fac
+  
+  if (use_correction) {
+    t1  <- sum(lk)
+    t2  <- (sum(lk^2) - t1^2 / k) * k^2 / ((k - 1) * (k + 2))
+    df1 <- min(k, p); df2 <- abs(p - k) + 1
+    Tsq <- Tsq * t1^2 * df2 / (t2 * k * p * df1)
+  }
+  
+  # Standardized statistics with an explicit rule for handling near-zero variances.
+  
+  thr     <- var_floor * max(v0)
+  low     <- v0 < thr                  
+  n_floor <- sum(low)
+  if (var_rule == "floor") {
+    v_eff <- pmax(v0, thr)
+    keep  <- rep(TRUE, p)
+  } else {
+    v_eff <- v0
+    keep  <- !low
+    if (!any(keep)) stop("All grid points have near-zero variance")
+  }
+  z <- abs(d0[keep]) / sqrt(v_eff[keep])
+  
+  c(Hotelling = Tsq,
+    L1 = sum(abs(d)), L2 = sum(d^2), Linf = max(abs(d)),
+    StdL1 = sum(z), StdL2 = sum(z^2), StdLinf = max(z),
+    rank = k, min_var = min(v0), min_var_ratio = min(v0) / max(v0),
+    n_floor = n_floor)
+}
+
+
+
+
+
