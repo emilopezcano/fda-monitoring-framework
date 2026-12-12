@@ -223,7 +223,6 @@ ggsave(
 n1 <- nrow(calibrado)
 n2 <- 5
 n <- n1 + n2
-mu <- rep(0, ncol(calibrado))
 nb <- 5000
 smo <- 0.01
 
