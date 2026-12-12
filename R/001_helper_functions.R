@@ -405,4 +405,27 @@ fda_stats_pkg <- function(x, y = NULL, mu = 0, step_size = 0, tol = 0,
 
 
 
+# Calendar Rule
+
+festivos_2020 <- as.Date(c(
+  "2020-01-01", # New Year's Day
+  "2020-01-06", # Epiphany
+  "2020-04-09", # Maundy Thursday
+  "2020-04-10"  # Good Friday
+))
+
+periodo_fase1 <- as.Date(c("2020-01-01", "2020-02-29"))
+periodo_fase2 <- as.Date(c("2020-03-02", "2020-04-30"))
+
+is_working_day <- function(fecha, holidays = festivos_2020) {
+  as.POSIXlt(fecha)$wday %in% 1:5 & !(fecha %in% holidays)
+}
+
+select_working_days <- function(data, periodo) {
+  data[
+    fecha >= periodo[1] &
+      fecha <= periodo[2] &
+      is_working_day(fecha)
+  ]
+}
 
