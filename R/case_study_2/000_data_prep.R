@@ -11,6 +11,10 @@ data22 <- read_xlsx(
   sheet = "analisis_semanas"
 )
 
+## Load helper functions
+
+source("R/001_helper_functions.R")
+
 # Data processing ----
 
 ## Clean names
