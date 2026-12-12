@@ -1,3 +1,6 @@
+## Load helper functions
+source("R/001_helper_functions.R")
+
 # Reading data ----
 
 data21 <- read_xlsx(
@@ -10,10 +13,6 @@ data22 <- read_xlsx(
   file.path("data/case_study_2/data22.xlsx"),
   sheet = "analisis_semanas"
 )
-
-## Load helper functions
-
-source("R/001_helper_functions.R")
 
 # Data processing ----
 
