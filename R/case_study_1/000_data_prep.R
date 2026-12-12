@@ -1,6 +1,5 @@
-## Load helper functions
-
-source("R/001_helper_functions.R")
+## Load system settings, required packages, parameters and helper functions
+source("R/000_setup.R")
 
 # Read data files
 
