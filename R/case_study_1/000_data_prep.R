@@ -1,3 +1,7 @@
+## Load helper functions
+
+source("R/001_helper_functions.R")
+
 # Read data files
 
 ## List of files to be read
