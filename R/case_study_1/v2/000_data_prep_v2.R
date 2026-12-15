@@ -55,144 +55,93 @@ zona_estudio <- "Interior M-30"
 
 ### Excluded stations
 estaciones_excluidas <- c(
-  "Plaza de España",
-  "Barrio del Pilar"
+  "Plaza de España"
 )
-
-### Days of January and February 2020
-dias_enero <- as.Date(c(
-  "2020-01-01",
-  "2020-01-02",
-  "2020-01-03",
-  "2020-01-06",
-  "2020-01-07",
-  "2020-01-08",
-  "2020-01-09",
-  "2020-01-10",
-  "2020-01-13",
-  "2020-01-14",
-  "2020-01-15",
-  "2020-01-16",
-  "2020-01-17",
-  "2020-01-20",
-  "2020-01-21",
-  "2020-01-22",
-  "2020-01-23",
-  "2020-01-24",
-  "2020-01-27",
-  "2020-01-28",
-  "2020-01-29",
-  "2020-01-30",
-  "2020-01-31"
-))
-dias_febrero <- as.Date(c(
-  "2020-02-03",
-  "2020-02-04",
-  "2020-02-05",
-  "2020-02-06",
-  "2020-02-07",
-  "2020-02-10",
-  "2020-02-11",
-  "2020-02-12",
-  "2020-02-13",
-  "2020-02-14",
-  "2020-02-17",
-  "2020-02-18",
-  "2020-02-19",
-  "2020-02-20",
-  "2020-02-21",
-  "2020-02-24",
-  "2020-02-25",
-  "2020-02-26",
-  "2020-02-27",
-  "2020-02-28"
-))
 
 
 ## Filtering observations
 
 data_tratamiento <- copy(data_contaminacion)
 
-data_tratamiento <- data_tratamiento[
-  concentracion_horaria < limite_concentracion |
-    is.na(concentracion_horaria)
-]
 data_interior_m30 <- data_tratamiento[
   zona == zona_estudio &
     !estacion %in% estaciones_excluidas
 ]
-interior_m30_enero <- data_interior_m30[
-  fecha %in% dias_enero
-]
-interior_m30_febrero <- data_interior_m30[
-  fecha %in% dias_febrero
-]
 
-## Get matrices for each month
 
-### January
-fechas_enero <- sort(unique(interior_m30_enero$fecha))
+incompletas <- data_interior_m30[
+  is_working_day(fecha),
+  .(borde = any(is.na(concentracion_horaria[hora == 1 | hora == 24]))),
+  by = .(estacion, fecha)
+][borde == TRUE]
 
-orden_estaciones <- sort(
-  unique(interior_m30_enero$estacion)
-)
 
-matrices_enero <- lapply(
-  fechas_enero,
+# The regression is fitted on Phase I only, so these gaps must be in Phase I
+stopifnot(all(incompletas$fecha >= periodo_fase1[1] &
+                incompletas$fecha <= periodo_fase1[2]))
+
+for (i in seq_len(nrow(incompletas))) {
+  
+  est <- incompletas$estacion[i]
+  dia <- incompletas$fecha[i]
+  
+  ancho <- data.table::dcast(
+    data_interior_m30[fecha >= max(dia - 15, periodo_fase1[1]) &
+                        fecha <= min(dia + 15, periodo_fase1[2])],
+    fecha + hora ~ estacion,
+    value.var = "concentracion_horaria"
+  )
+  
+  # The neighbours below are only valid for this station
+  stopifnot(est == "Barrio del Pilar")
+  predictoras <- c("Plaza de Castilla", "Cuatro Caminos", "Ramón y Cajal")
+  
+  ajuste <- na.omit(ancho[fecha != dia, c(est, predictoras), with = FALSE])
+  huecos <- ancho[fecha == dia][is.na(get(est))]
+  
+  coefs <- lm.fit(
+    cbind(1, as.matrix(ajuste[, ..predictoras])),
+    ajuste[[est]]
+  )$coefficients
+  
+  pred <- drop(cbind(1, as.matrix(huecos[, ..predictoras])) %*% coefs)
+  stopifnot(!anyNA(pred))
+  
+  data_interior_m30[
+    estacion == est & fecha == dia & hora %in% huecos$hora,
+    concentracion_horaria := pmax(pred, 0)[match(hora, huecos$hora)]
+  ]
+  
+  cat(est, format(dia), "horas:", huecos$hora, "\n  valores:",
+      round(pmax(pred, 0), 1), "\n")
+}
+
+## Phase I and Phase II samples (same calendar rule, see 001_helper_functions.R)
+
+data_phase1 <- select_working_days(data_interior_m30, periodo_fase1)
+data_monitoreo <- select_working_days(data_interior_m30, periodo_fase2)
+
+## Daily matrices for Phase I
+
+fechas_phase1 <- sort(unique(data_phase1$fecha))
+
+orden_estaciones <- sort(unique(data_phase1$estacion))
+
+matrices_phase1 <- lapply(
+  fechas_phase1,
   function(f) {
-    datos_dia <- interior_m30_enero[
-      fecha == f
-    ]
-
     create_functional_matrix(
-      datos_dia,
+      data_phase1[fecha == f],
       orden_estaciones
     )
   }
 )
 
-names(matrices_enero) <- as.character(fechas_enero)
+names(matrices_phase1) <- as.character(fechas_phase1)
 
-matrices_enero_interp <- lapply(
-  matrices_enero,
+matrices_phase1 <- lapply(
+  matrices_phase1,
   interpolate_matrix
-)
-
-### February
-
-fechas_febrero <- sort(
-  unique(interior_m30_febrero$fecha)
-)
-
-matrices_febrero <- lapply(
-  fechas_febrero,
-  function(f) {
-    datos_dia <- interior_m30_febrero[
-      fecha == f
-    ]
-    create_functional_matrix(
-      datos_dia,
-      orden_estaciones
-    )
-  }
-)
-
-names(matrices_febrero) <- as.character(fechas_febrero)
-
-matrices_febrero_interp <- lapply(
-  matrices_febrero,
-  interpolate_matrix
-)
-
-matrices_phase1 <- c(
-  matrices_enero_interp,
-  matrices_febrero_interp
-)
-
-
-matrices_phase1 <- c(
-  matrices_enero_interp,
-  matrices_febrero_interp
 )
 
 
@@ -202,31 +151,6 @@ prototype <- tibble(
     do.call(rbind, matrices_phase1)
   )
 )
-
-
-data_monitoreo <- data_interior_m30[
-  fecha >= "2020-03-02" &
-    fecha <= "2020-04-30" &
-    fecha != "2020-03-21" &
-    fecha != "2020-03-14" &
-    fecha != "2020-03-15" &
-    fecha != "2020-03-21" &
-    fecha != "2020-03-22" &
-    fecha != "2020-03-28" &
-    fecha != "2020-03-29" &
-    fecha != "2020-04-04" &
-    fecha != "2020-04-05" &
-    fecha != "2020-04-11" &
-    fecha != "2020-04-12" &
-    fecha != "2020-04-18" &
-    fecha != "2020-04-19" &
-    fecha != "2020-04-25" &
-    fecha != "2020-04-26" &
-    fecha != "2020-03-01" &
-    fecha != "2020-03-07" &
-    fecha != "2020-03-08"
-]
-
 
 gdata <- data_monitoreo |>
   dplyr::select(
