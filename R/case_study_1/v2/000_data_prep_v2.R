@@ -47,9 +47,6 @@ data_contaminacion[,
 
 ## Parameters for data processing
 
-### Concentration limit for filtering observations
-limite_concentracion <- 200
-
 ### Study area
 zona_estudio <- "Interior M-30"
 
