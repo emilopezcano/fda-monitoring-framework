@@ -320,9 +320,10 @@ for (b in seq_len(nb)) {
   # 6. Calculate T2
   #---------------------------------------------------------------------------
   
-  boot_t2[b] <-fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean), mu, step_size = 1, tol,
-                                         use_correction = FALSE, paired = TRUE,var_floor = 0, var_rule = c("floor", "exclude"))[["Hotelling"]]
-  
+
+  boot_t2[b] <- fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean),
+                              mu = mu, step_size = 1, tol = tol,
+                              use_correction = FALSE, paired = TRUE)[["Hotelling"]]
   
 
 }
@@ -360,7 +361,7 @@ estadistico_t2 <- sapply(
     
     
     fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean), mu, step_size = 1, tol,
-                  use_correction = FALSE, paired = TRUE,var_floor = 0, var_rule = c("floor", "exclude"))[["Hotelling"]]
+                  use_correction = FALSE, paired = TRUE)[["Hotelling"]]
   }
 )
 
@@ -586,7 +587,8 @@ for (b in seq_len(nb)) {
   # 6. Calculate standardized L1
   #---------------------------------------------------------------------------
   
-  boot_l1[b] <-fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean), mu,var_floor = 0, var_rule = c("floor"))[["StdL1"]]  
+  boot_l1[b] <- fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean),
+                              mu = mu, step_size = 1, tol = tol)[["StdL1"]]
   
   
 }
@@ -622,7 +624,7 @@ estadistico_l1 <- sapply(
       )
     )
     
-    fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean), mu,var_floor = 0, var_rule = c("floor"))[["StdL1"]]
+    fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean), mu)[["StdL1"]]
     
   }
 )
