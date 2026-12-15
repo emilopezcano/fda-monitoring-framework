@@ -320,7 +320,7 @@ for (b in seq_len(nb)) {
   # 6. Calculate T2
   #---------------------------------------------------------------------------
   
-  boot_t2[b] <-fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean), mu, step_size = 0.02, tol,
+  boot_t2[b] <-fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean), mu, step_size = 1, tol,
                                          use_correction = FALSE, paired = TRUE,var_floor = 0, var_rule = c("floor", "exclude"))[["Hotelling"]]
   
   
@@ -359,7 +359,7 @@ estadistico_t2 <- sapply(
     )
     
     
-    fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean), mu, step_size = 0.02, tol,
+    fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean), mu, step_size = 1, tol,
                   use_correction = FALSE, paired = TRUE,var_floor = 0, var_rule = c("floor", "exclude"))[["Hotelling"]]
   }
 )
@@ -494,7 +494,7 @@ g_t2
 ggsave(
   filename = file.path(
     "results/case_study_1/figures",
-    "T2_explicit_phaseII_monitoring_p.pdf"
+    "T2_explicit_phaseII_monitoring_p_v2.pdf"
   ),
   plot = g_t2,
   device = cairo_pdf,
@@ -757,7 +757,7 @@ g_l1
 ggsave(
   filename = file.path(
     "results/case_study_1/figures",
-    "L1std_expliict_phaseII_monitoring_p.pdf"
+    "L1std_expliict_phaseII_monitoring_p_v2.pdf"
   ),
   plot = g_l1,
   device = cairo_pdf,
@@ -1021,7 +1021,7 @@ g_l2
 ggsave(
   filename = file.path(
     "results/case_study_1/figures",
-    "L2std_explicit_phaseII_monitoring_p.pdf"
+    "L2std_explicit_phaseII_monitoring_p_v2.pdf"
   ),
   plot = g_l2,
   device = cairo_pdf,
