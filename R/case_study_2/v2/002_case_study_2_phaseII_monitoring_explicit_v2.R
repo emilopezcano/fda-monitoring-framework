@@ -80,7 +80,7 @@ for (i in seq_len(nb)) {
 
   # 5. Hotelling T2
 
-  boot_estadistico[i] <- fda_stats_pkg(as.matrix(boot_1), as.matrix(boot_2), mu, step_size = 0.02, tol,
+  boot_estadistico[i] <- fda_stats_pkg(as.matrix(boot_1), as.matrix(boot_2), mu, step_size = 1, tol,
                   use_correction = FALSE, paired = FALSE)[["Hotelling"]]
     
   
@@ -113,7 +113,7 @@ estad_semana <- sapply(7:14, function(sem) {
     ) %>%
     arrange(fecha)
 
-  fda_stats_pkg(as.matrix(calibrado[, -1]), as.matrix(matriz_semana[, -1]), mu, step_size = 0.02, tol,
+  fda_stats_pkg(as.matrix(calibrado[, -1]), as.matrix(matriz_semana[, -1]), mu, step_size = 1, tol,
                 use_correction = FALSE, paired = FALSE)[["Hotelling"]]
   
 })
