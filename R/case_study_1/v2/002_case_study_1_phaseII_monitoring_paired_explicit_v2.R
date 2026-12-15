@@ -248,6 +248,16 @@ boot_t2 <- rep(
   nb
 )
 
+boot_nfl_t2<- rep(
+  NA_real_,
+  nb
+)
+
+boot_min_var_radio_t2<- rep(
+  NA_real_,
+  nb
+)
+
 set.seed(
   params$seed$case_study_1$hotelling
 )
@@ -320,14 +330,21 @@ for (b in seq_len(nb)) {
   # 6. Calculate T2
   #---------------------------------------------------------------------------
   
-
-  boot_t2[b] <- fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean),
-                              mu = mu, step_size = 1, tol = tol,
-                              use_correction = FALSE, paired = TRUE)[["Hotelling"]]
+  res <- fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean),
+                       mu = mu, step_size = 1, tol = tol,
+                       use_correction = FALSE, paired = TRUE)[c("Hotelling", "n_floor","min_var_ratio")]
+ 
   
+  boot_t2[b] <- res[["Hotelling"]]
+  
+  boot_nfl_t2[b] <- res[["n_floor"]]
+  
+  boot_min_var_radio_t2[b]<-res[["min_var_ratio"]]
 
 }
 
+mean(boot_nfl_t2 > 0)   
+max(boot_nfl_t2)       
 
 #===============================================================================
 # HOTELLING T2: UCL
@@ -361,11 +378,25 @@ estadistico_t2 <- sapply(
     
     
     fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean), mu, step_size = 1, tol,
-                  use_correction = FALSE, paired = TRUE)[["Hotelling"]]
+                  use_correction = FALSE, paired = TRUE)[c("Hotelling", "n_floor","min_var_ratio")]
   }
 )
 
 estadistico_t2
+
+
+#
+
+nfl <-estadistico_t2["n_floor",]
+
+c(
+  prop_replicas_con_piso = mean(nfl > 0),   
+  max_puntos_afectados   = max(nfl),       
+  media_puntos           = mean(nfl)
+)
+
+table(nfl)                                 
+min(estadistico_t2["min_var_ratio",])            
 
 
 #===============================================================================
@@ -375,7 +406,7 @@ estadistico_t2
 data_plot_t2 <- data.frame(
   fecha = as.Date(fecha_monitoreo),
   estadistico = as.numeric(
-    estadistico_t2
+    estadistico_t2["Hotelling", ]
   )
 )
 
@@ -515,6 +546,17 @@ boot_l1 <- rep(
   nb
 )
 
+
+boot_nfl_l1<- rep(
+  NA_real_,
+  nb
+)
+
+boot_min_var_radio_l1<- rep(
+  NA_real_,
+  nb
+)
+
 set.seed(
   params$seed$case_study_1$l1_std
 )
@@ -587,8 +629,16 @@ for (b in seq_len(nb)) {
   # 6. Calculate standardized L1
   #---------------------------------------------------------------------------
   
-  boot_l1[b] <- fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean),
-                              mu = mu, step_size = 1, tol = tol)[["StdL1"]]
+  res <- fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean),
+                       mu = mu, step_size = 1, tol = tol,
+                       use_correction = FALSE, paired = TRUE)[c("StdL1", "n_floor","min_var_ratio")]
+  
+  
+  boot_l1[b] <- res[["StdL1"]]
+  
+  boot_nfl_l1[b] <- res[["n_floor"]]
+  
+  boot_min_var_radio_l1[b]<-res[["min_var_ratio"]]
   
   
 }
@@ -624,7 +674,7 @@ estadistico_l1 <- sapply(
       )
     )
     
-    fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean), mu)[["StdL1"]]
+    fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean), mu,paired = TRUE,step_size = 1, tol = tol)[["StdL1"]]
     
   }
 )
@@ -779,6 +829,16 @@ boot_l2 <- rep(
   nb
 )
 
+boot_nfl_l2<- rep(
+  NA_real_,
+  nb
+)
+
+boot_min_var_radio_l2<- rep(
+  NA_real_,
+  nb
+)
+
 set.seed(
   params$seed$case_study_1$l2_std
 )
@@ -851,11 +911,21 @@ for (b in seq_len(nb)) {
   # 6. Calculate standardized L2
   #---------------------------------------------------------------------------
   
-  boot_l2[b] <-
-    
-    fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean), mu,var_floor = 0, var_rule = c("floor"))[["StdL2"]] 
-    
+  res <- fda_stats_pkg(as.matrix(dia_star), as.matrix(ref_phase1_clean),
+                       mu = mu, step_size = 1, tol = tol,
+                       use_correction = FALSE, paired = TRUE)[c("StdL2", "n_floor","min_var_ratio")]
+  
+  
+  boot_l2[b] <- res[["StdL2"]]
+  
+  boot_nfl_l2[b] <- res[["n_floor"]]
+  
+  boot_min_var_radio_l2[b]<-res[["min_var_ratio"]]
+  
+  
 }
+
+
 
 
 #===============================================================================
@@ -888,7 +958,7 @@ estadistico_l2 <- sapply(
       )
     )
     
-    fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean), mu,var_floor = 0, var_rule = c("floor"))[["StdL2"]] 
+    fda_stats_pkg(as.matrix(dia), as.matrix(ref_phase1_clean),mu,paired = TRUE,step_size = 1, tol = tol)[["StdL2"]] 
     
   }
 )
