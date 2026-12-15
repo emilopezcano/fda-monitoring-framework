@@ -82,11 +82,7 @@ mu <- rep(
 # PHASE II: DATA
 #===============================================================================
 
-data_monitoreo <- data_interior_m30[
-  fecha >= as.Date("2020-03-02") &
-    fecha <= as.Date("2020-04-30") &
-    as.POSIXlt(fecha)$wday %in% 1:5
-]
+data_monitoreo <- select_working_days(data_interior_m30, periodo_fase2)
 
 data_monitoreo <- as.data.table(
   data_monitoreo
