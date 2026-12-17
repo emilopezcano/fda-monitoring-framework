@@ -1,7 +1,7 @@
 # Simulation code for Scenario 1A:
 #   * Standardized L^1 statistic
 #   * Permutations method
-#   * n_1 = 150 (calibration sample size)
+#   * n_1 = 200 (calibration sample size)
 #   * n_2 = 100 (monitoring sample size)
 
 ## Theoretical correlation structure (Scenarios A)

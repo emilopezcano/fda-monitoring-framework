@@ -1,8 +1,8 @@
 # Simulation code for Scenario 2B:
 #   * Standardized L^1 statistic
 #   * Bootstrap method
-#   * n_1 = 60 (calibration sample size)
-#   * n_2 = 40 (monitoring sample size)
+#   * n_1 = 40 (calibration sample size)
+#   * n_2 = 20 (monitoring sample size)
 
 ## Theoretical correlation structure (Scenarios B)
 corr.teor <- corr.teor.B

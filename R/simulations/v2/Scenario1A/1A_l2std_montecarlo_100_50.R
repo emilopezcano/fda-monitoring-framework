@@ -90,10 +90,7 @@ for (i in seq_along(deltas)) {
       }
 
       l2std <-fda_stats_pkg(calibrado_h0, matriz_grupo)[["StdL2"]]
-        fdahotelling:::stat_L2_std(
-          x = calibrado_h0,
-          y = matriz_grupo
-        )
+       
 
       senal_grafico_l2std_montecarlo_100_50[k] <-
         l2std > UCL
