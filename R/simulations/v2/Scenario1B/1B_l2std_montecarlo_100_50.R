@@ -72,11 +72,8 @@ for (i in seq_along(deltas)) {
       # Generate a Phase II sample under H0
       matriz_grupo_mc <- t(f0(n2))
 
-      estadistico_h0[b] <-
-        fdahotelling:::stat_L2_std(
-          x = calibrado_h0,
-          y = matriz_grupo_mc
-        )
+      estadistico_h0[b] <- fda_stats_pkg(calibrado_h0,matriz_grupo_mc)[["StdL2"]]
+        
     }
 
     # Chart-specific UCL
@@ -95,11 +92,8 @@ for (i in seq_along(deltas)) {
         matriz_grupo <- t(f1(n2))
       }
 
-      l2std <-
-        fdahotelling:::stat_L2_std(
-          x = calibrado_h0,
-          y = matriz_grupo
-        )
+      l2std <- fda_stats_pkg(calibrado_h0,matriz_grupo)[["StdL2"]]
+      
 
       senal_grafico_l2std_montecarlo_100_50[k] <-
         l2std > UCL
