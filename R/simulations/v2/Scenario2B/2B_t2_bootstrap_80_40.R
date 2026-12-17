@@ -255,7 +255,7 @@ for (i in seq_along(etas)) {
 save(
   potencia_t2_boot_80_40,
   senal_t2_boot_80_40,
-  file = "results/simulations/t2_boot_80_40_2B.RData"
+  file = "results/simulations/2B/t2_boot_80_40.RData"
 )
 
 end <- Sys.time()

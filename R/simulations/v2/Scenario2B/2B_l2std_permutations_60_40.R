@@ -208,7 +208,7 @@ for (i in seq_along(etas)) {
 save(
   potencia_l2std_perms_60_40,
   senal_l2std_perms_60_40,
-  file = "results/simulations/l2std_perms_60_40_2B.RData"
+  file = "results/simulations/v2/2B_l2std_perms_60_40.RData"
 )
 
 end <- Sys.time()
