@@ -151,11 +151,9 @@ for (i in seq_along(etas)) {
           drop = FALSE
         ]
 
-        boot_estadistico[b] <-
-          fdahotelling:::stat_L2_std(
-            x = boot_1,
-            y = boot_2
-          )
+        boot_estadistico[b] <- fda_stats_pkg(boot_1,boot_2)[["StdL2"]]
+          
+          
       }
 
       UCL <- quantile(
@@ -193,11 +191,9 @@ for (i in seq_along(etas)) {
           matriz_grupo <- t(f1(n2_boot))
         }
 
-        estad_monitor[k] <-
-          fdahotelling:::stat_L2_std(
-            x = calibrado,
-            y = matriz_grupo
-          )
+        estad_monitor[k] <- fda_stats_pkg(calibrado,matriz_grupo)[["StdL2"]]
+        
+
       }
 
       senal_grafico <- estad_monitor > UCL
