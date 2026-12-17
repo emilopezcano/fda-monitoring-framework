@@ -62,3 +62,6 @@ etas.T <- c(0, 0.02, 0.03, 0.05)
 
 ## Trimming parameter
 rho <- 0
+
+## step_size
+h <- diff(tt)[1]
