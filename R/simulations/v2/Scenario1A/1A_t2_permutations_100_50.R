@@ -134,7 +134,7 @@ for (i in seq_along(deltas)) {
           drop = FALSE
         ]
 
-        perm_estadistico[p] <- fda_stats_pkg(D1,D2, mu, step_size = 1, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
+        perm_estadistico[p] <- fda_stats_pkg(D1,D2, mu, step_size = h, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
           
       }
 
@@ -173,7 +173,7 @@ for (i in seq_along(deltas)) {
           matriz_grupo <- t(f1(n2))
         }
 
-        estad_monitor[k] <- fda_stats_pkg(calibrado,matriz_grupo, mu, step_size = 1, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
+        estad_monitor[k] <- fda_stats_pkg(calibrado,matriz_grupo, mu, step_size = h, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
       }
 
       senal_grafico <- estad_monitor > UCL

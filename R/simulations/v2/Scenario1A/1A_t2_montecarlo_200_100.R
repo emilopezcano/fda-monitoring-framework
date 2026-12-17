@@ -71,7 +71,7 @@ for (i in seq_along(deltas)) {
     for (b in seq_len(mc_reps)) {
       matriz_grupo_mc <- t(f0(n2))
 
-      estadistico_h0[b] <- fda_stats_pkg(calibrado_h0, matriz_grupo_mc, mu, step_size = 1, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
+      estadistico_h0[b] <- fda_stats_pkg(calibrado_h0, matriz_grupo_mc, mu, step_size = h, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
        
     }
     # UCL
@@ -91,7 +91,7 @@ for (i in seq_along(deltas)) {
         matriz_grupo <- t(f1(n2))
       }
 
-      T2 <- fda_stats_pkg(calibrado_h0, matriz_grupo, mu, step_size = 1, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
+      T2 <- fda_stats_pkg(calibrado_h0, matriz_grupo, mu, step_size = h, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
 
       senal_grafico_t2_montecarlo_200_100[k] <-
         T2 > UCL

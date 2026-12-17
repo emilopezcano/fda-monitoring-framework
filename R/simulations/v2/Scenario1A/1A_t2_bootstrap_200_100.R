@@ -146,7 +146,7 @@ for (i in seq_along(deltas)) {
           drop = FALSE
         ]
 
-        boot_estadistico[b] <- fda_stats_pkg(boot_1, boot_2, mu, step_size = 1, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
+        boot_estadistico[b] <- fda_stats_pkg(boot_1, boot_2, mu, step_size = h, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
       }
 
       UCL <- quantile(
@@ -180,7 +180,7 @@ for (i in seq_along(deltas)) {
           matriz_grupo <- t(f1(n2_boot))
         }
 
-        estad_monitor[k] <- fda_stats_pkg(matriz_grupo, calibrado, mu, step_size = 1, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
+        estad_monitor[k] <- fda_stats_pkg(matriz_grupo, calibrado, mu, step_size = h, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
       }
 
       senal_grafico <- estad_monitor > UCL
