@@ -4,7 +4,7 @@
 #   * n_1 = 80 (calibration sample size)
 #   * n_2 = 40 (monitoring sample size)
 
-## Theoretical correlation structure (Scenarios A)
+## Theoretical correlation structure (Scenarios B)
 corr.teor <- corr.teor.B
 
 ## Values for etas according to the statistic used (L1, L2, T2)
@@ -255,7 +255,7 @@ for (i in seq_along(etas)) {
 save(
   potencia_t2_boot_80_40,
   senal_t2_boot_80_40,
-  file = "results/simulations/2B/t2_boot_80_40.RData"
+  file = "results/simulations/v2/2B_t2_boot_80_40.RData"
 )
 
 end <- Sys.time()

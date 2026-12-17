@@ -4,7 +4,7 @@
 #   * n_1 = 80 (calibration sample size)
 #   * n_2 = 40 (monitoring sample size)
 
-## Theoretical correlation structure (Scenarios A)
+## Theoretical correlation structure (Scenarios B)
 corr.teor <- corr.teor.B
 
 ## Values for etas according to the statistic used (L1, L2, T2)
