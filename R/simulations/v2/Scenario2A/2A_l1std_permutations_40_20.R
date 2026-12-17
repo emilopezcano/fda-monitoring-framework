@@ -1,23 +1,23 @@
-# Simulation code for Scenario 1A:
-#   * Standardized L^1 statistic
-#   * Bootstrap method
-#   * n_1 = 100 (calibration sample size)
-#   * n_2 = 50 (monitoring sample size)
+# Simulation code for Scenario 2A:
+#   * Standardized L1 statistic
+#   * Permutation method
+#   * n_1 = 40 (calibration sample size)
+#   * n_2 = 20 (monitoring sample size)
 
 ## Theoretical correlation structure (Scenarios A)
-corr.teor <- corr.teor.B
+corr.teor <- corr.teor.A
 
 ## Values for etas according to the statistic used (L1, L2, T2)
 etas <- etas.L
 
-## Object for saving simulation result (out of control signal)
-senal_l1std_boot_40_20 <- vector("list", length(etas))
-
 ## Object for saving simulation result (power)
-potencia_l1std_boot_40_20 <- numeric(length(etas))
+potencia_l1std_perms_40_20 <- numeric(length(etas))
+
+## Object for saving simulation result (out of control signal)
+senal_l1std_perms_40_20 <- vector("list", length(etas))
 
 ## Initialize seeds for reproducibility
-seeds <- 345 + seq_along(etas)
+seeds_perm <- 1000 + seq_along(etas)
 
 ## Calibration sample size
 n1 <- 40
@@ -27,7 +27,9 @@ n2 <- 20
 
 
 
-cat("--- Scenario 2B simulation for L1, Bootstrap,", n1, "/", n2, "\n")
+
+
+cat("--- Scenario 2A simulation for L1, Permutations,", n1, "/", n2, "\n")
 start0 <- Sys.time()
 
 for (i in seq_along(etas)) {
@@ -42,10 +44,11 @@ for (i in seq_along(etas)) {
     sep = ""
   )
 
+
   senal <- foreach(
     g = seq_len(mc),
     .packages = c("fda", "fda.usc", "fdahotelling", "qcr"),
-    .options.RNG = seeds[i]
+    .options.RNG = seeds_perm[i]
   ) %dorng%
     {
       f0 <- func.sim.set(
@@ -88,7 +91,7 @@ for (i in seq_along(etas)) {
 
         fddep <- fdqcs.depth(
           fdchart,
-          depth = depth.mode,
+          depth = fda.usc::depth.mode,
           nb = 2000,
           plot = FALSE,
           ns = 0.05
@@ -99,68 +102,57 @@ for (i in seq_along(etas)) {
         }
       }
 
-      n1_boot <- nrow(calibrado)
-      n2_boot <- n2
-      n_boot <- n1_boot + n2_boot
+      n_cal <- nrow(calibrado)
 
-      boot_estadistico <- rep(NA_real_, B)
+      n1_perm <- n_cal
+      n2_perm <- n2
+      n_total <- n1_perm + n2_perm
 
-      for (b in seq_len(B)) {
-        ind <- sample(
-          seq_len(n1_boot),
-          size = n_boot,
-          replace = TRUE
-        )
+      perm_estadistico <- numeric(P)
 
-        data_boot <- calibrado[ind, , drop = FALSE]
+      ind <- sample(
+        seq_len(n_cal),
+        size = n_total,
+        replace = TRUE
+      )
 
-        cov.est <- var(data_boot)
+      data_perm <- calibrado[ind, , drop = FALSE]
 
-        eig <- eigen(cov.est, symmetric = TRUE)
+      ##########################################################################
+      # Permutations
+      ##########################################################################
 
-        lambda <- eig$values
-        V <- eig$vectors
+      for (p in seq_len(P)) {
+        perm <- sample(n_total)
 
-        if (!all(lambda >= -tol * abs(lambda[1]))) {
-          next
-        }
-
-        L.boot <- V %*%
-          diag(sqrt(pmax(lambda * smo, 0)))
-
-        dat <- data_boot +
-          t(
-            L.boot %*%
-              matrix(
-                rnorm(n_boot * ncol(data_boot)),
-                nrow = ncol(data_boot)
-              )
-          )
-
-        boot_1 <- dat[
-          1:n1_boot,
+        D1 <- data_perm[
+          perm[1:n1_perm],
           ,
           drop = FALSE
         ]
 
-        boot_2 <- dat[
-          (n1_boot + 1):n_boot,
+        D2 <- data_perm[
+          perm[(n1_perm + 1):n_total],
           ,
           drop = FALSE
         ]
 
-        boot_estadistico[b] <-
+        perm_estadistico[p] <-
           fdahotelling:::stat_L1_std(
-            x = boot_1,
-            y = boot_2
+            x = D1,
+            y = D2
           )
       }
 
       UCL <- quantile(
-        boot_estadistico,
+        perm_estadistico,
         probs = 1 - alpha,
         na.rm = TRUE
       )
+
+      ######################################################################
+      # 5. Monitoreo
+      ######################################################################
 
       estad_monitor <- numeric(K)
 
@@ -174,7 +166,7 @@ for (i in seq_along(etas)) {
             rho = rho
           )
 
-          matriz_grupo <- t(f0(n2_boot))
+          matriz_grupo <- t(f0(n2))
         } else {
           f1 <- func.sim.set(
             t = tt,
@@ -188,7 +180,7 @@ for (i in seq_along(etas)) {
             rho = rho
           )
 
-          matriz_grupo <- t(f1(n2_boot))
+          matriz_grupo <- t(f1(n2))
         }
 
         estad_monitor[k] <-
@@ -204,27 +196,28 @@ for (i in seq_along(etas)) {
         s = senal_grafico,
         estad_monitor = estad_monitor,
         UCL = UCL,
-        boot = boot_estadistico
+        per = perm_estadistico
       )
     }
 
-  senal_l1std_boot_40_20[[i]] <- unlist(lapply(senal, function(x) x$s))
-  potencia_l1std_boot_40_20[i] <- mean(senal_l1std_boot_40_20[[i]])
+  senal_l1std_perms_40_20[[i]] <- unlist(lapply(senal, function(x) x$s))
+
+  potencia_l1std_perms_40_20[i] <- mean(senal_l1std_perms_40_20[[i]])
   cat("\t", format(Sys.time() - start, digits = 3), "\n")
 }
 
 
 save(
-  potencia_l1std_boot_40_20,
-  senal_l1std_boot_40_20,
-  file = "results/simulations/l1std_boot_40_20_2B.RData"
+  potencia_l1std_perms_40_20,
+  senal_l1std_perms_40_20,
+  file = "results/simulations/l1std_perms_40_20_2A.RData"
 )
 
 end <- Sys.time()
 cat(
   "[",
   format(end, "%HH:%MM"),
-  "] END simulation Scenario 2B for L1, Bootstrap,", n1, "/", n2, "\n",
+  "] END simulation Scenario 2A for L1, Permutations,", n1, "/", n2, "\n",
   format(end - start0, digits = 3), "\n",
   sep = ""
 )
