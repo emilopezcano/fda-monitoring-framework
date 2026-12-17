@@ -221,7 +221,7 @@ for (i in seq_along(etas)) {
 save(
   potencia_l2std_boot_40_20,
   senal_l2std_boot_40_20,
-  file = "results/simulations/l2std_boot_40_20_2A.RData"
+  file = "results/simulations/v2/2A_l2std_boot_40_20.RData"
 )
 
 end <- Sys.time()
