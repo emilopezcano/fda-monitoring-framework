@@ -125,7 +125,7 @@ for (i in seq_along(etas)) {
 save(
   potencia_t2_montecarlo_80_40,
   senal_t2_montecarlo_80_40,
-  file = "results/simulations/t2_montecarlo_80_40_2A.RData"
+  file = "results/simulations/V2/2A_t2_montecarlo_80_40.RData"
 )
 
 end <- Sys.time()
