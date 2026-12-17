@@ -203,7 +203,7 @@ for (i in seq_along(deltas)) {
 save(
   potencia_l2std_boot_100_50,
   senal_l2std_boot_100_50,
-  file = "results/simulations/l2std_boot_100_50_1A.RData"
+  file = "results/simulations/v2/1A_l2std_boot_100_50.RData"
 )
 
 end <- Sys.time()

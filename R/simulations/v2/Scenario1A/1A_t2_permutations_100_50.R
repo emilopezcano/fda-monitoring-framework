@@ -195,7 +195,7 @@ for (i in seq_along(deltas)) {
 save(
   potencia_t2_perms_100_50,
   senal_t2_perms_100_50,
-  file = "results/simulations/t2_perms_100_50_1A.RData"
+  file = "results/simulations/v2/1A_t2_perms_100_50.RData"
 )
 
 end <- Sys.time()

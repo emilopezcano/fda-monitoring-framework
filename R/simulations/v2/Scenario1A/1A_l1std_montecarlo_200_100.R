@@ -115,7 +115,7 @@ for (i in seq_along(deltas)) {
 save(
   potencia_l1std_montecarlo_200_100,
   senal_l1std_montecarlo_200_100,
-  file = "results/simulations/l1std_montecarlo_200_100_1A.RData"
+  file = "results/simulations/v2/1A_l1std_montecarlo_200_100.RData"
 )
 
 end <- Sys.time()
