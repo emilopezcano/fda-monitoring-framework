@@ -22,17 +22,30 @@ This README file follows the structure of the paper, and it is divided into sect
 
 ## Environment setup
 
-In order to reproduce the results of the paper, you can clone this repository and open it with your preferred IDE, e.g., RStudio, Positron, or even a terminal window and the R console.
+In order to reproduce the results of the paper, this
+repository can be cloned and open with any available IDE, e.g., RStudio, Positron,
+or even directly from a terminal window and the R console.
 
-This repository is configured to use the [{renv}](https://rstudio.github.io/renv/) package to manage dependencies. To install the required packages, you can run the following code in your R console:
+This repository is configured to use the
+[{renv}](https://rstudio.github.io/renv/) package to manage
+dependencies. To install the required packages, the
+following code must be run in the R console:
 
-```{r setup_renv, eval = FALSE}
-renv::restore()
-```
+    renv::restore()
 
-Please note that the {renv} package must be installed to use this functionality. It is automatically installed when starting R from the repository folder for the first time. Furthermore, for Windows systems it is needed to install the [Rtools](https://cran.r-project.org/bin/windows/Rtools/), and for MacOS systems [XCode Tools and gfortran](https://mac.r-project.org/tools/), follow the links for instructions.
+Please note that the {renv} package must be installed to use this
+functionality. It is automatically installed when starting R from the
+repository folder for the first time. Furthermore, for Windows systems
+it is needed to install the
+[Rtools](https://cran.r-project.org/bin/windows/Rtools/), and for MacOS
+systems [XCode Tools and gfortran](https://mac.r-project.org/tools/),
+follow the links for instructions.
 
-Optionally, you can manually install the required packages, but complete reproducibility is only guaranteed when using the same package versions as those used in the paper. The required packages are the following (note that one of them is not available on CRAN and must be installed from github, for example using the {pak} package):
+Optionally, the required packages can be installed manually, but complete
+reproducibility is only guaranteed when using the same package versions
+as those used in the paper. The required packages are the following
+(note that one of them is not available on CRAN and must be installed
+from github, for example using the {pak} package):
 
 * {extrafont}
 * {data.table}

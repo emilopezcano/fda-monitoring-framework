@@ -11,21 +11,21 @@ Priscila Guayasamín, Miguel Flores, Emilio L. Cano, Javier M. Moguerza,
 Javier Tarrío‐Saavedra, and Salvador Naya, submitted to the journal
 *Quality and Reliability Engineering International*.
 
-This readme file follows the structure of the paper, and it is divided
+This README file follows the structure of the paper, and it is divided
 into sections that correspond to the sections of the paper. Each section
 contains a brief description of the methods and case studies, as well as
 links to the corresponding code and data.
 
 ## Environment setup
 
-In order to reproduce the results of the paper, you can clone this
-repository and open it with your preferred IDE, e.g., RStudio, Positron,
-or even a terminal window and the R console.
+In order to reproduce the results of the paper, this repository can be
+cloned and open with any available IDE, e.g., RStudio, Positron, or even
+directly from a terminal window and the R console.
 
 This repository is configured to use the
 [{renv}](https://rstudio.github.io/renv/) package to manage
-dependencies. To install the required packages, you can run the
-following code in your R console:
+dependencies. To install the required packages, the following code must
+be run in the R console:
 
     renv::restore()
 
@@ -37,11 +37,11 @@ it is needed to install the
 systems [XCode Tools and gfortran](https://mac.r-project.org/tools/),
 follow the links for instructions.
 
-Optionally, you can manually install the required packages, but complete
-reproducibility is only guaranteed when using the same package versions
-as those used in the paper. The required packages are the following
-(note that one of them is not available on CRAN and must be installed
-from github, for example using the {pak} package):
+Optionally, the required packages can be installed manually, but
+complete reproducibility is only guaranteed when using the same package
+versions as those used in the paper. The required packages are the
+following (note that one of them is not available on CRAN and must be
+installed from github, for example using the {pak} package):
 
 - {extrafont}
 - {data.table}
@@ -62,11 +62,11 @@ from github, for example using the {pak} package):
 
 The `sessionInfo()` output at the end of this file contains the versions
 R and of the loaded packages used in the last update of this repository.
-Even though everyting is likely to work fine with recent versions of R,
+Even though everything is likely to work fine with recent versions of R,
 older ones may find issues. Thus, it is recommended to use the same as
 the reported by `sessionInfo()` and recorded in the `renv.lock` file.
 
-The script `R/000_setup.R` contains the code to setup the environment
+The script `R/000_setup.R` contains the code to set up the environment
 and load the required packages. You can run it with the following code:
 
     source("R/000_setup.R")
@@ -81,21 +81,21 @@ output options.
 
 ## Simulations
 
-The simulations scripts are located at `R/simulations`. There is a
-folder for each scenario, and within each folder there are scripts for
-each simulation setting. The results of the simulations are saved in the
+The simulation scripts are located at `R/simulations`. There is a folder
+for each scenario, and within each folder there are scripts for each
+simulation setting. The results of the simulations are saved in the
 `results/simulations` folder. The script `R/simulations/000_setup_sim.R`
-contains the code to setup the simulations, including the parameters and
-the parallelization setup. The scripts for each simulation setting are
-named according to the following pattern:
+contains the code to set up the simulations, including the parameters
+and the parallelization setup. The scripts for each simulation setting
+are named according to the following pattern:
 `<stat>_<method>_<n1>_<n2>_<scenario>.R`, where `<stat>` is the
 statistic used, `<method>` is the method used, `<n1>` is the calibration
 sample size, `<n2>` is the monitoring sample size, and `<scenario>` is
 the scenario code.
 
 Before running the individual simulation scripts, the
-`R/simulations/000_setup_sim.R` script must be run to setup the
-simulation common parameters, as well as the paralellization
+`R/simulations/000_setup_sim.R` script must be run to set up the
+simulation common parameters, as well as the parallelization
 configuration. You can run it with the following code:
 
     source("R/simulations/000_setup_sim.R")
@@ -112,7 +112,7 @@ cluster to free up resources. You can do this with the following code:
 
     stopCluster(cl)
 
-**NOTE**: Even though the simulations are paralelized, they may take a
+**NOTE**: Even though the simulations are parallelized, they may take a
 long time to run, depending on the number of simulations and the
 computational resources available. The parameters in the
 `R/simulations/000_setup_sim.R` can be modified to change the number of
@@ -230,7 +230,7 @@ reproducibility.
     sessionInfo()
     #> R version 4.6.1 (2026-06-24)
     #> Platform: aarch64-apple-darwin23
-    #> Running under: macOS Tahoe 26.6.2
+    #> Running under: macOS Golden Gate 27.2.1
     #> 
     #> Matrix products: default
     #> BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
@@ -243,75 +243,15 @@ reproducibility.
     #> tzcode source: internal
     #> 
     #> attached base packages:
-    #> [1] parallel  splines   stats     graphics 
-    #> [5] grDevices utils     datasets  methods  
-    #> [9] base     
-    #> 
-    #> other attached packages:
-    #>  [1] patchwork_1.3.2        
-    #>  [2] doRNG_1.8.6.3          
-    #>  [3] rngtools_1.5.2         
-    #>  [4] doSNOW_1.0.20          
-    #>  [5] snow_0.4-4             
-    #>  [6] iterators_1.0.14       
-    #>  [7] foreach_1.5.2          
-    #>  [8] tidyr_1.3.2            
-    #>  [9] dplyr_1.2.1            
-    #> [10] janitor_2.2.1          
-    #> [11] readxl_1.5.0           
-    #> [12] ggplot2_4.0.3          
-    #> [13] fdahotelling_0.0.0.9000
-    #> [14] imputeTS_3.4           
-    #> [15] qcr_1.4                
-    #> [16] mvtnorm_1.4-2          
-    #> [17] qcc_2.7                
-    #> [18] fda.usc_2.2.0          
-    #> [19] knitr_1.51             
-    #> [20] mgcv_1.9-4             
-    #> [21] nlme_3.1-169           
-    #> [22] fda_6.3.0              
-    #> [23] deSolve_1.42           
-    #> [24] fds_1.9                
-    #> [25] RCurl_1.98-1.19        
-    #> [26] rainbow_3.8            
-    #> [27] pcaPP_2.0-5            
-    #> [28] MASS_7.3-65            
-    #> [29] data.table_1.18.4      
-    #> [30] extrafont_0.20         
+    #> [1] stats     graphics  grDevices utils     datasets  methods  
+    #> [7] base     
     #> 
     #> loaded via a namespace (and not attached):
-    #>  [1] tidyselect_1.2.1   hdrcde_3.5.0      
-    #>  [3] timeDate_4052.112  farver_2.1.2      
-    #>  [5] S7_0.2.2           bitops_1.1-0      
-    #>  [7] fastmap_1.2.0      pracma_2.4.6      
-    #>  [9] digest_0.6.39      timechange_0.4.0  
-    #> [11] lifecycle_1.0.5    cluster_2.1.8.2   
-    #> [13] magrittr_2.0.5     compiler_4.6.1    
-    #> [15] rlang_1.3.0        tools_4.6.1       
-    #> [17] yaml_2.3.12        labeling_0.4.3    
-    #> [19] mclust_6.1.3       xml2_1.6.0        
-    #> [21] RColorBrewer_1.1-3 SuppDists_1.1-9.9 
-    #> [23] KernSmooth_2.23-26 withr_3.0.3       
-    #> [25] purrr_1.2.2        grid_4.6.1        
-    #> [27] colorspace_2.1-3   extrafontdb_1.1   
-    #> [29] scales_1.4.0       cli_3.6.6         
-    #> [31] rmarkdown_2.31     generics_0.1.4    
-    #> [33] stringr_1.6.0      forecast_9.0.2    
-    #> [35] urca_1.3-4         cellranger_1.1.0  
-    #> [37] vctrs_0.7.3        Matrix_1.7-5      
-    #> [39] stinepack_1.5      glue_1.8.1        
-    #> [41] codetools_0.2-20   ggtext_0.1.2      
-    #> [43] lubridate_1.9.5    stringi_1.8.9     
-    #> [45] gtable_0.3.6       tibble_3.3.1      
-    #> [47] pillar_1.11.1      htmltools_0.5.9   
-    #> [49] R6_2.6.1           ks_1.15.3         
-    #> [51] doParallel_1.0.17  evaluate_1.0.5    
-    #> [53] lattice_0.22-9     gridtext_0.1.6    
-    #> [55] snakecase_0.11.1   renv_1.2.4        
-    #> [57] fracdiff_1.5-4     Rcpp_1.1.2        
-    #> [59] Rttf2pt1_1.3.14    xfun_0.60         
-    #> [61] kSamples_1.2-12    zoo_1.9-0         
-    #> [63] pkgconfig_2.0.3
+    #>  [1] compiler_4.6.1  fastmap_1.2.0   cli_3.6.6      
+    #>  [4] htmltools_0.5.9 tools_4.6.1     yaml_2.3.12    
+    #>  [7] rmarkdown_2.31  knitr_1.51      xfun_0.60      
+    #> [10] digest_0.6.39   rlang_1.3.0     renv_1.2.4     
+    #> [13] evaluate_1.0.5
 
 Run this code to update the README.md file from README.Rmd, if needed:
 
