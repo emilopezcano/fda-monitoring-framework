@@ -175,16 +175,9 @@ for (i in seq_along(etas)) {
           drop = FALSE
         ]
 
-        boot_estadistico[b] <-
-          fdahotelling:::stat_hotelling_impl(
-            x = boot_1,
-            y = boot_2,
-            mu = mu,
-            paired = FALSE,
-            step_size = 0.02,
-            use_correction = FALSE,
-            tolerance = tol
-          )
+        boot_estadistico[b] <- fda_stats_pkg(boot_1, boot_2, mu, step_size = h, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
+          
+          
       }
 
       UCL <- quantile(
@@ -222,16 +215,8 @@ for (i in seq_along(etas)) {
           matriz_grupo <- t(f1(n2_boot))
         }
 
-        estad_monitor[k] <-
-          fdahotelling:::stat_hotelling_impl(
-            x = calibrado,
-            y = matriz_grupo,
-            mu = mu,
-            paired = FALSE,
-            step_size = 0.02,
-            use_correction = FALSE,
-            tolerance = tol
-          )
+        estad_monitor[k] <- fda_stats_pkg(calibrado, matriz_grupo, mu, step_size = h, tol,use_correction = FALSE, paired = FALSE)[["Hotelling"]]
+          
       }
 
       senal_grafico <- estad_monitor > UCL
