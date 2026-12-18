@@ -73,11 +73,8 @@ for (i in seq_along(etas)) {
     for (b in seq_len(mc_reps)) {
       matriz_grupo_mc <- t(f0(n2))
 
-      estadistico_h0[b] <-
-        fdahotelling:::stat_L1_std(
-          x = as.matrix(calibrado_h0),
-          y = as.matrix(matriz_grupo_mc)
-        )
+      estadistico_h0[b] <- fda_stats_pkg(calibrado_h0, matriz_grupo_mc)[["StdL1"]]
+       
     }
 
     UCL <- quantile(
@@ -94,11 +91,8 @@ for (i in seq_along(etas)) {
         matriz_grupo <- t(f1(n2))
       }
 
-      L1std <-
-        fdahotelling:::stat_L1_std(
-          x = calibrado_h0,
-          y = matriz_grupo
-        )
+      L1std <-fda_stats_pkg(calibrado_h0, matriz_grupo)[["StdL1"]]
+        
 
       senal_grafico_l1std_montecarlo_60_40[k] <- L1std > UCL
     }
