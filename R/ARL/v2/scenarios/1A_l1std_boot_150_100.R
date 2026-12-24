@@ -4,7 +4,6 @@
 #   * Bootstrap method
 #   * n_1 = 150 (calibration sample size)
 #   * n_2 = 100 (monitoring sample size)
-# Run from the root of the paper repository.
 ########################################################
 
 ## 1. Individual experiment
@@ -65,13 +64,12 @@ if (isTRUE(arl_run$calibration)) {
   source(file.path(arl_dir, "003_ARL0_calibration.R"), local = TRUE)
 }
 
-## 4. Independent ARL0 and ARL1 simulation
-## Zero shift: clean Phase I; nonzero shift: original contamination and cleaning.
+## 4. ARL0 and ARL1 simulation
 if (isTRUE(arl_run$ARL1)) {
   source(file.path(arl_dir, "004_ARL1_simulation.R"), local = TRUE)
 }
 
-## 5. Save the final table (delta or eta, alpha_star, ARL)
+## 5. Save the final table 
 if (isTRUE(arl_run$results)) {
   source(file.path(arl_dir, "005_ARL_results.R"), local = TRUE)
 }
