@@ -4,6 +4,9 @@
 ########################################################
 
 
+########################################################
+# 1. Read and validate calibration
+########################################################
 
 if (!file.exists(files$calibration)) {
   stop("Run 003_ARL0_calibration.R first.")
@@ -23,11 +26,9 @@ expected_calibration <- list(
   max_refinements = cfg$max_refinements
 )
 
-
 if (!identical(calibration$settings, expected_calibration)) {
   stop("Incompatible calibration. Run 003_ARL0_calibration.R.")
 }
-
 
 alpha_star <- calibration$alpha_star
 
@@ -43,6 +44,9 @@ stopifnot(
 )
 
 
+########################################################
+# 2. Expected simulation settings and columns
+########################################################
 
 expected_simulation <- list(
   version = 3L,
@@ -54,11 +58,23 @@ expected_simulation <- list(
   seeds = cfg$seeds
 )
 
+expected_columns <- c(
+  cfg$shift_name,
+  "alpha_star",
+  "M",
+  "ARL",
+  "ARL_restricted",
+  "n_censored",
+  "SDRL",
+  "MCSE"
+)
 
+
+########################################################
+# 3. Use or read compatible ARL1 results
+########################################################
 
 if (isTRUE(arl_run$ARL1)) {
-  
-
   
   if (!exists("tabla_ARL", inherits = FALSE) ||
       !exists("simulation_settings", inherits = FALSE) ||
@@ -68,8 +84,80 @@ if (isTRUE(arl_run$ARL1)) {
     
   }
   
-} else {
+  ######################################################
+  # Construct complete ARL1 table from summary_internal
+  ######################################################
   
+  if (!identical(names(tabla_ARL), expected_columns)) {
+    
+    if (!exists("summary_internal", inherits = FALSE) ||
+        is.null(summary_internal)) {
+      
+      stop("Missing complete simulation summary. Run 004.")
+      
+    }
+    
+    expected_summary <- c(
+      cfg$shift_name,
+      "M",
+      "ARL",
+      "ARL_restricted",
+      "n_censored",
+      "SDRL",
+      "MCSE"
+    )
+    
+    stopifnot(
+      
+      identical(
+        names(summary_internal),
+        expected_summary
+      ),
+      
+      nrow(summary_internal) == length(cfg$shifts),
+      
+      isTRUE(all.equal(
+        summary_internal[[cfg$shift_name]],
+        cfg$shifts,
+        check.attributes = FALSE
+      )),
+      
+      isTRUE(all.equal(
+        tabla_ARL[[cfg$shift_name]],
+        summary_internal[[cfg$shift_name]],
+        check.attributes = FALSE
+      )),
+      
+      isTRUE(all.equal(
+        tabla_ARL$alpha_star,
+        rep(alpha_star, length(cfg$shifts)),
+        check.attributes = FALSE
+      )),
+      
+      isTRUE(all.equal(
+        tabla_ARL$ARL,
+        summary_internal$ARL,
+        check.attributes = FALSE
+      ))
+      
+    )
+    
+    tabla_ARL <- data.frame(
+      shift = summary_internal[[cfg$shift_name]],
+      alpha_star = rep(alpha_star, length(cfg$shifts)),
+      M = summary_internal$M,
+      ARL = summary_internal$ARL,
+      ARL_restricted = summary_internal$ARL_restricted,
+      n_censored = summary_internal$n_censored,
+      SDRL = summary_internal$SDRL,
+      MCSE = summary_internal$MCSE
+    )
+    
+    names(tabla_ARL)[1L] <- cfg$shift_name
+    
+  }
+  
+} else {
   
   if (!file.exists(files$simulation) ||
       !identical(
@@ -93,24 +181,15 @@ if (isTRUE(arl_run$ARL1)) {
 }
 
 
-
-expected_columns <- c(
-  cfg$shift_name,
-  "alpha_star",
-  "M",
-  "ARL",
-  "ARL_restricted",
-  "n_censored",
-  "SDRL",
-  "MCSE"
-)
+########################################################
+# 4. Validate the final ARL1 table
+########################################################
 
 if (!identical(names(tabla_ARL), expected_columns)) {
   stop("Incomplete or incompatible ARL1 table. Run 004.")
 }
 
 stopifnot(
-  
   
   length(cfg$shifts) > 0L,
   
@@ -124,22 +203,15 @@ stopifnot(
     check.attributes = FALSE
   )),
   
-
-  
   isTRUE(all.equal(
     tabla_ARL$alpha_star,
     rep(alpha_star, length(cfg$shifts)),
     check.attributes = FALSE
   )),
   
-
-  
   all(vapply(tabla_ARL, is.numeric, logical(1))),
   
-
-  
   all(tabla_ARL$M == cfg$mc_ARL1),
-  
   
   all(is.finite(tabla_ARL$n_censored)),
   
@@ -147,21 +219,22 @@ stopifnot(
   
   all(tabla_ARL$n_censored <= tabla_ARL$M),
   
-  all(tabla_ARL$n_censored ==
-        as.integer(tabla_ARL$n_censored)),
-  
+  all(
+    tabla_ARL$n_censored ==
+      as.integer(tabla_ARL$n_censored)
+  ),
   
   all(is.finite(tabla_ARL$ARL_restricted)),
   
-  all(tabla_ARL$ARL_restricted >= 1 &
-        tabla_ARL$ARL_restricted <= cfg$max_RL),
-  
+  all(
+    tabla_ARL$ARL_restricted >= 1 &
+      tabla_ARL$ARL_restricted <= cfg$max_RL
+  ),
   
   all(
     is.na(tabla_ARL$ARL) |
       (is.finite(tabla_ARL$ARL) & tabla_ARL$ARL >= 1)
   ),
-  
   
   all(
     is.na(tabla_ARL$ARL) ==
@@ -169,7 +242,6 @@ stopifnot(
   )
   
 )
-
 
 uncensored <- tabla_ARL$n_censored == 0
 
@@ -186,16 +258,17 @@ stopifnot(
 )
 
 
+########################################################
+# 5. Save ARL1 results and simulation metadata
+########################################################
 
 if (isTRUE(arl_run$ARL1)) {
-  
   
   write.csv(
     tabla_ARL,
     files$simulation,
     row.names = FALSE
   )
-  
   
   calibration$simulation <- list(
     settings = expected_simulation,
@@ -210,6 +283,9 @@ if (isTRUE(arl_run$ARL1)) {
 }
 
 
+########################################################
+# 6. Display final results
+########################################################
 
 print(
   tabla_ARL,
@@ -222,8 +298,6 @@ cat(
   "\n"
 )
 
-
-
 if (any(tabla_ARL$n_censored > 0)) {
   
   warning(
@@ -232,4 +306,3 @@ if (any(tabla_ARL$n_censored > 0)) {
   )
   
 }
-
