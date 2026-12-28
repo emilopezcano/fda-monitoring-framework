@@ -1,8 +1,8 @@
 s <- Sys.time()
 print(s)
 
-# pattern_to_run <- "^1B_l1std_boot_150_100.*\\.R$"
-pattern_to_run <- "^1A.*\\.R$"
+pattern_to_run <- "^1B_l1std_boot_200_100.*\\.R$"
+# pattern_to_run <- "^1A.*\\.R$"
 
 arl_dir <- "R/ARL/v2"
 
