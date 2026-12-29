@@ -134,11 +134,8 @@ for (i in seq_along(etas)) {
           drop = FALSE
         ]
 
-        perm_estadistico[p] <-
-          fdahotelling:::stat_L1_std(
-            x = D1,
-            y = D2
-          )
+        perm_estadistico[p] <- fda_stats_pkg(D1, D2)[["StdL1"]]
+          
       }
 
       UCL <- quantile(
@@ -180,11 +177,8 @@ for (i in seq_along(etas)) {
           matriz_grupo <- t(f1(n2))
         }
 
-        estad_monitor[k] <-
-          fdahotelling:::stat_L1_std(
-            x = calibrado,
-            y = matriz_grupo
-          )
+        estad_monitor[k] <- fda_stats_pkg(calibrado, matriz_grupo)[["StdL1"]]
+          
       }
 
       senal_grafico <- estad_monitor > UCL
