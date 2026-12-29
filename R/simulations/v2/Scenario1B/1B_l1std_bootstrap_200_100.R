@@ -7,6 +7,9 @@
 ## Theoretical correlation structure (Scenarios B)
 corr.teor <- corr.teor.B
 
+## Set seed for reproducibility
+set.seed(123)
+
 ## Object for saving simulation result (out of control signal)
 senal_l1std_boot_200_100 <- vector("list", length(deltas))
 

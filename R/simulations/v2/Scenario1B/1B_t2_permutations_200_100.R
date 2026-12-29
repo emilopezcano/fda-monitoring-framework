@@ -7,6 +7,9 @@
 ## Theoretical correlation structure (Scenarios B)
 corr.teor <- corr.teor.B
 
+## Set seed for reproducibility
+set.seed(123)
+
 ## Object for saving simulation result (power)
 potencia_t2_perms_200_100 <- numeric(length(deltas))
 
