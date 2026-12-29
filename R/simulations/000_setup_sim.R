@@ -54,11 +54,12 @@ corr.teor.B <- outer(
     exp(-2 * (s - t)^2) * (s + 0.5) * (t + 0.5)
 )
 
-## Shape change parameters scenarios 2 (L1, L2)
-etas.L <- c(0, 0.3, 0.5, 0.6)
+#the union of the two η grids
+etas.all <- c(0, 0.02, 0.03, 0.05, 0.3, 0.5, 0.6)
 
-## Shape change parameters scenarios 2 (T2)
-etas.T <- c(0, 0.02, 0.03, 0.05)
+etas.L <- etas.all
+
+etas.T <- etas.all
 
 ## Trimming parameter
 rho <- 0
