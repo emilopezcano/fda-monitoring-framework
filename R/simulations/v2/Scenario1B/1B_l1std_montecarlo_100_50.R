@@ -92,7 +92,7 @@ for (i in seq_along(deltas)) {
         matriz_grupo <- t(f1(n2))
       }
 
-      l1std <-  estadistico_h0[b] <- fda_stats_pkg(calibrado_h0, matriz_grupo)[["StdL1"]]
+      l1std <-  fda_stats_pkg(calibrado_h0, matriz_grupo)[["StdL1"]]
         
 
       senal_grafico_l1std_montecarlo_100_50[k] <-
