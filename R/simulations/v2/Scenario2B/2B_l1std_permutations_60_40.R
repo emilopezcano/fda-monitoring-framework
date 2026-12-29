@@ -7,6 +7,9 @@
 ## Theoretical correlation structure (Scenarios B)
 corr.teor <- corr.teor.B
 
+## Set seed for reproducibility
+set.seed(123)
+
 ## Values for etas according to the statistic used (L1, L2, T2)
 etas <- etas.L
 
