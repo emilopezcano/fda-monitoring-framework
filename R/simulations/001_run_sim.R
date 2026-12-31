@@ -18,11 +18,11 @@ files_to_run <- character(0)
 #   full.names = TRUE
 # )
 
-# files_to_run <- list.files(
-#   "R/simulations/Scenario2A",
-#   pattern = "l1std_permutations_60_40_2A.R",
-#   full.names = TRUE
-# )
+files_to_run <- list.files(
+  "R/simulations/v2/Scenario2A",
+  pattern = "2A_.*_bootstrap_.*.R",
+  full.names = TRUE
+)
 
 ## Uncomment and adapt the pattern to run the simulations 
 ## to your choice.
