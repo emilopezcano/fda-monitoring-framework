@@ -11,21 +11,21 @@ Scenario;File;Status;Computer;Total time;User
 2B;l1std_bootstrap_80_40;Terminado;INTEL i9 13900k;7,58;Priscila
 2B;l1std_bootstrap_40_20;Terminado;INTEL i9 13900k;3,24;Priscila
 2B;l1std_bootstrap_60_40;Terminado;INTEL i9 13900k;5,11;Priscila
-2B;l2std_bootstrap_80_40;Compilando;INTEL i9 13900k;;Priscila
+2B;l2std_bootstrap_80_40;Terminado;INTEL i9 13900k;7,65;Priscila
 2B;l2std_bootstrap_40_20;Terminado;INTEL i9 13900k;3,27;Priscila
-2B;l2std_bootstrap_60_40;Compilando;INTEL i9 13900k;;Priscila
-2B;t2_bootstrap_40_20;Compilando;INTEL i9 13900k;;Priscila
-2B;t2_bootstrap_60_40;;INTEL i9 13900k;;Priscila
-2B;t2_bootstrap_80_40;Compilando;INTEL i9 13900k;;Priscila
+2B;l2std_bootstrap_60_40;Terminado;INTEL i9 13900k;4,93;Priscila
+2B;t2_bootstrap_40_20;Terminado;INTEL i9 13900k;3,03;Priscila
+2B;t2_bootstrap_60_40;Compilando;INTEL i9 13900k;;Priscila
+2B;t2_bootstrap_80_40;Terminado;INTEL i9 13900k;6,98;Priscila
 2B;l1std_permutations_80_40;Compilando;HPC;;Emilio
-2B;l1std_permutations_40_20;;INTEL i9 13900k;;Priscila
-2B;l1std_permutations_60_40;;INTEL i9 13900k;;Priscila
-2B;l2std_permutations_80_40;;INTEL i9 13900k;;Priscila
-2B;l2std_permutations_40_20;;INTEL i9 13900k;;Priscila
-2B;l2std_permutations_60_40;;INTEL i9 13900k;;Priscila
-2B;t2_permutations_40_20;;INTEL i9 13900k;;Priscila
-2B;t2_permutations_60_40;;INTEL i9 13900k;;Priscila
-2B;t2_permutations_80_40;;INTEL i9 13900k;;Priscila
+2B;l1std_permutations_40_20;Terminado;INTEL i9 13900k;2,86;Priscila
+2B;l1std_permutations_60_40;Compilando;INTEL i9 13900k;;Priscila
+2B;l2std_permutations_80_40;Compilando;INTEL i9 13900k;;Priscila
+2B;l2std_permutations_40_20;Compilando;INTEL i9 13900k;;Priscila
+2B;l2std_permutations_60_40;Compilando;INTEL i9 13900k;;Priscila
+2B;t2_permutations_40_20;Compilando;INTEL i9 13900k;;Priscila
+2B;t2_permutations_60_40;Compilando;INTEL i9 13900k;;Priscila
+2B;t2_permutations_80_40;Compilando;INTEL i9 13900k;;Priscila
 2A;l1std_montecarlo_80_40;Terminado;INTEL i9 13900k;0,799;Priscila
 2A;l1std_montecarlo_40_20;Terminado;INTEL i9 13900k;0,656;Priscila
 2A;l1std_montecarlo_60_40;Terminado;INTEL i9 13900k;0,767;Priscila
@@ -35,21 +35,21 @@ Scenario;File;Status;Computer;Total time;User
 2A;t2_montecarlo_40_20;Terminado;INTEL i9 13900k;0,686;Priscila
 2A;t2_montecarlo_60_40;Terminado;INTEL i9 13900k;0,829;Priscila
 2A;t2_montecarlo_80_40;Terminado;INTEL i9 13900k;0,9;Priscila
-2A;l1std_bootstrap_80_40;;HPC;;Emilio
-2A;l1std_bootstrap_40_20;;HPC;;Emilio
-2A;l1std_bootstrap_60_40;;HPC;;Emilio
-2A;l2std_bootstrap_80_40;;HPC;;Emilio
-2A;l2std_bootstrap_40_20;;HPC;;Emilio
-2A;l2std_bootstrap_60_40;;HPC;;Emilio
-2A;t2_bootstrap_40_20;;HPC;;Emilio
-2A;t2_bootstrap_60_40;;HPC;;Emilio
-2A;t2_bootstrap_80_40;;HPC;;Emilio
-2A;l1std_permutations_80_40;;HPC;;Emilio
-2A;l1std_permutations_40_20;;HPC;;Emilio
-2A;l1std_permutations_60_40;;HPC;;Emilio
-2A;l2std_permutations_80_40;;HPC;;Emilio
-2A;l2std_permutations_40_20;;HPC;;Emilio
-2A;l2std_permutations_60_40;;HPC;;Emilio
-2A;t2_permutations_40_20;;HPC;;Emilio
-2A;t2_permutations_60_40;;HPC;;Emilio
-2A;t2_permutations_80_40;;HPC;;Emilio
+2A;l1std_bootstrap_80_40;;INTEL i9 13900k;;Emilio
+2A;l1std_bootstrap_40_20;;INTEL i9 13900k;;Emilio
+2A;l1std_bootstrap_60_40;;INTEL i9 13900k;;Emilio
+2A;l2std_bootstrap_80_40;;INTEL i9 13900k;;Emilio
+2A;l2std_bootstrap_40_20;;INTEL i9 13900k;;Emilio
+2A;l2std_bootstrap_60_40;;INTEL i9 13900k;;Emilio
+2A;t2_bootstrap_40_20;;INTEL i9 13900k;;Emilio
+2A;t2_bootstrap_60_40;;INTEL i9 13900k;;Emilio
+2A;t2_bootstrap_80_40;;INTEL i9 13900k;;Emilio
+2A;l1std_permutations_80_40;;INTEL i9 13900k;;Emilio
+2A;l1std_permutations_40_20;;INTEL i9 13900k;;Emilio
+2A;l1std_permutations_60_40;;INTEL i9 13900k;;Emilio
+2A;l2std_permutations_80_40;;INTEL i9 13900k;;Emilio
+2A;l2std_permutations_40_20;;INTEL i9 13900k;;Emilio
+2A;l2std_permutations_60_40;;INTEL i9 13900k;;Emilio
+2A;t2_permutations_40_20;;INTEL i9 13900k;;Emilio
+2A;t2_permutations_60_40;;INTEL i9 13900k;;Emilio
+2A;t2_permutations_80_40;;INTEL i9 13900k;;Emilio
