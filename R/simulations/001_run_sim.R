@@ -20,7 +20,7 @@ files_to_run <- character(0)
 
 files_to_run <- list.files(
   "R/simulations/v2/Scenario2A",
-  pattern = "2A_.*_bootstrap_.*.R",
+  pattern = "2A_.*_permutations_.*.R",
   full.names = TRUE
 )
 
